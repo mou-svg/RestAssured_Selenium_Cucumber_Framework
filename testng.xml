@@ -1,0 +1,7 @@
+<suite name="Test Suite" parallel="tests" thread-count="2">
+    <test name="Cucumber Tests">
+        <classes>
+            <class name="runners.TestRunner"/>
+        </classes>
+    </test>
+</suite>

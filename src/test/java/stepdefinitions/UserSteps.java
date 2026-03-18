@@ -1,15 +1,14 @@
 package stepdefinitions;
 import static io.restassured.RestAssured.*;
-import static org.junit.Assert.*;
+
+
 import io.cucumber.java.en.*;
 import io.cucumber.java.en.Given;
-import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
-import main.java.utils.ConfigReader;
+import utils.ConfigReader;
 import io.restassured.response.Response;
-import static org.junit.Assert.assertEquals;
-
-import java.net.ResponseCache;
+import static org.testng.Assert.assertTrue;
+import static org.testng.AssertJUnit.assertEquals;
 
 public class UserSteps {
 
