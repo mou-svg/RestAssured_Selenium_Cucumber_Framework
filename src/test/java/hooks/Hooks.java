@@ -10,19 +10,27 @@ public class Hooks {
 
     private static ExtentReports extent = ExtentManager.getInstance();
     private static ThreadLocal<ExtentTest> test = new ThreadLocal<>();
-
+    public static ExtentTest stepNode;
+    public static ExtentTest scenarioNode;
     @Before
     public void beforeScenario(Scenario scenario) {
         ExtentTest extentTest = extent.createTest(scenario.getName());
+        scenarioNode = ExtentManager.getInstance().createTest(scenario.getName());
+
         test.set(extentTest);
     }
 
+    @BeforeStep
+    public void beforeStep(Scenario scenario) {
+        String stepName = scenario.getName(); // fallback
+        stepNode = scenarioNode.createNode("Step Execution");
+    }
     @AfterStep
     public void afterStep(Scenario scenario) {
         if (scenario.isFailed()) {
-            test.get().fail("Step Failed");
+            stepNode.fail("Step Failed");
         } else {
-            test.get().pass("Step Passed");
+            stepNode.pass("Step Passed");
         }
     }
 
