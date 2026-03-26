@@ -9,7 +9,7 @@ import utils.ExtentManager;
 public class Hooks {
 
     private static ExtentReports extent = ExtentManager.getInstance();
-    private static ThreadLocal<ExtentTest> test = new ThreadLocal<>();
+    //private static ThreadLocal<ExtentTest> test = new ThreadLocal<>();
     public static ExtentTest stepNode;
     public static ExtentTest scenarioNode;
     @Before
@@ -17,7 +17,7 @@ public class Hooks {
         ExtentTest extentTest = extent.createTest(scenario.getName());
         scenarioNode = ExtentManager.getInstance().createTest(scenario.getName());
 
-        test.set(extentTest);
+        ExtentManager.setTest(extentTest);
     }
 
     @BeforeStep
@@ -37,9 +37,9 @@ public class Hooks {
     @After
     public void afterScenario(Scenario scenario) {
         if (scenario.isFailed()) {
-            test.get().fail("Scenario Failed");
+            scenarioNode.fail("Scenario Failed");
         } else {
-            test.get().pass("Scenario Passed");
+            scenarioNode.pass("Scenario Passed");
         }
 
         extent.flush();
@@ -49,8 +49,9 @@ public class Hooks {
         DriverFactory.initDriver();
     }
 
-    @After
-    public void tearDown() {
+    @AfterAll
+    public static void tearDown() {
         DriverFactory.quitDriver();
+        ExtentManager.getInstance().flush();
     }
 }

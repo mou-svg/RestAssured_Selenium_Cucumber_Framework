@@ -6,19 +6,26 @@ import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 public class ExtentManager {
 
     private static ExtentReports extent;
-
+    public static ThreadLocal<ExtentTest> test = new ThreadLocal<>();
     public static ExtentReports getInstance() {
 
         if (extent == null) {
-            ExtentSparkReporter reporter = new ExtentSparkReporter("reports/extent.html");
+            ExtentSparkReporter spark = new ExtentSparkReporter("reports/Spark.html");
 
-            reporter.config().setReportName("Automation Report");
-            reporter.config().setDocumentTitle("Test Results");
+
 
             extent = new ExtentReports();
-            extent.attachReporter(reporter);
+            extent.attachReporter(spark);
         }
 
         return extent;
+    }
+
+    public static void setTest(ExtentTest extentTest) {
+        test.set(extentTest);
+    }
+
+    public static ExtentTest getTest() {
+        return test.get();
     }
 }
